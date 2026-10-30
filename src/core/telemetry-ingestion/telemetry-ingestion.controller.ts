@@ -9,9 +9,7 @@ export class TelemetryIngestionController {
   ) {}
 
   @Post()
-  public createLocation(
-    @Body() createTelemetryDto: CreateTelemetryDto,
-  ): Promise<void> {
+  public createLocation(@Body() createTelemetryDto: CreateTelemetryDto) {
     return this.telemetryIngestionService.createLocation(createTelemetryDto);
   }
 }

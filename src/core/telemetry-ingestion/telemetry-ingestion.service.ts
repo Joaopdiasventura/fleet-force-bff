@@ -5,9 +5,11 @@ import { CreateTelemetryDto } from './dto/telemetry-location.dto.js';
 export class TelemetryIngestionService {
   private readonly logger = new Logger(TelemetryIngestionService.name);
 
-  public async createLocation(
-    createTelemetryDto: CreateTelemetryDto,
-  ): Promise<void> {
+  public async createLocation(createTelemetryDto: CreateTelemetryDto) {
     await Promise.resolve(() => this.logger.log(createTelemetryDto));
+    return {
+      success: true,
+      message: 'Telemetry ingested',
+    };
   }
 }
