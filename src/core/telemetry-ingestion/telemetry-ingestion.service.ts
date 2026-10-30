@@ -1,13 +1,13 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { TelemetryIngestionModule } from './telemetry-ingestion.module.js';
+import { CreateTelemetryDto } from './dto/telemetry-location.dto.js';
 
 @Injectable()
 export class TelemetryIngestionService {
   private readonly logger = new Logger(TelemetryIngestionService.name);
 
   public async createLocation(
-    telemetryLocationDto: TelemetryIngestionModule,
+    createTelemetryDto: CreateTelemetryDto,
   ): Promise<void> {
-    await Promise.resolve(() => this.logger.log(telemetryLocationDto));
+    await Promise.resolve(() => this.logger.log(createTelemetryDto));
   }
 }

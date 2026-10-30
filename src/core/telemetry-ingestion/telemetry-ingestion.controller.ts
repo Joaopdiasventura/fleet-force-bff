@@ -1,6 +1,6 @@
 import { Body, Controller } from '@nestjs/common';
 import { TelemetryIngestionService } from './telemetry-ingestion.service.js';
-import { TelemetryLocationDto } from './dto/telemetry-location.dto.js';
+import { CreateTelemetryDto } from './dto/telemetry-location.dto.js';
 
 @Controller('telemetry-ingestions')
 export class TelemetryIngestionController {
@@ -9,8 +9,8 @@ export class TelemetryIngestionController {
   ) {}
 
   public createLocation(
-    @Body() telemetryLocationDto: TelemetryLocationDto,
+    @Body() createTelemetryDto: CreateTelemetryDto,
   ): Promise<void> {
-    return this.telemetryIngestionService.createLocation(telemetryLocationDto);
+    return this.telemetryIngestionService.createLocation(createTelemetryDto);
   }
 }
