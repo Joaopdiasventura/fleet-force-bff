@@ -6,7 +6,7 @@ export class TelemetryIngestionService {
   private readonly logger = new Logger(TelemetryIngestionService.name);
 
   public async createLocation(createTelemetryDto: CreateTelemetryDto) {
-    await Promise.resolve(() => this.logger.log(createTelemetryDto));
+    setImmediate(() => this.logger.log(JSON.stringify(createTelemetryDto)));
     return {
       success: true,
       message: 'Telemetry ingested',
