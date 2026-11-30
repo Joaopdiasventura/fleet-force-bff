@@ -75,6 +75,9 @@ export class CreateTelemetryDto {
   @IsString()
   vehicle_id: string;
 
+  @IsString()
+  session_id: string;
+
   @IsNumber()
   @Min(0)
   @Max(Number.MAX_SAFE_INTEGER)

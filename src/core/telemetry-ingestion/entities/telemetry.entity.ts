@@ -19,6 +19,7 @@ const millisecondsTransformer = {
 
 @Entity({ name: 'telemetry' })
 @Index('IDX_TELEMETRY_VEHICLE_ID', ['vehicle_id', 'id'])
+@Index('IDX_TELEMETRY_SESSION_ID', ['session_id', 'id'])
 @Index('IDX_TELEMETRY_TIMESTAMP_ID', ['timestamp_ms', 'id'])
 export class TelemetryEntity {
   @PrimaryGeneratedColumn({ type: 'int', unsigned: true })
@@ -26,6 +27,9 @@ export class TelemetryEntity {
 
   @Column({ type: 'varchar', length: 255 })
   public vehicle_id: string;
+
+  @Column({ type: 'varchar', length: 255 })
+  public session_id: string;
 
   @Column({
     type: 'bigint',

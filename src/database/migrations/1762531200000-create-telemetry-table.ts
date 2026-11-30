@@ -15,6 +15,7 @@ export class CreateTelemetryTable1762531200000 implements MigrationInterface {
             generationStrategy: 'increment',
           },
           { name: 'vehicle_id', type: 'varchar', length: '255' },
+          { name: 'session_id', type: 'varchar', length: '255' },
           { name: 'timestamp_ms', type: 'bigint', unsigned: true },
           { name: 'location_source', type: 'varchar', length: '32' },
           { name: 'location_valid', type: 'tinyint' },
@@ -46,6 +47,10 @@ export class CreateTelemetryTable1762531200000 implements MigrationInterface {
           {
             name: 'IDX_TELEMETRY_VEHICLE_ID',
             columnNames: ['vehicle_id', 'id'],
+          },
+          {
+            name: 'IDX_TELEMETRY_SESSION_ID',
+            columnNames: ['session_id', 'id'],
           },
           {
             name: 'IDX_TELEMETRY_TIMESTAMP_ID',
