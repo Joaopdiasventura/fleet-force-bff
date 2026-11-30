@@ -19,6 +19,7 @@ export class TelemetryTypeOrmRepository implements ITelemetryRepository {
   ): Promise<TelemetryEntity> {
     const telemetry = this.telemetryRepository.create({
       vehicle_id: createTelemetryDto.vehicle_id,
+      session_id: createTelemetryDto.session_id,
       timestamp_ms: createTelemetryDto.timestamp_ms,
       location_source: createTelemetryDto.location.source,
       location_valid: createTelemetryDto.location.valid,
