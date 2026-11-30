@@ -5,14 +5,12 @@ import { TelemetryIngestionController } from './telemetry-ingestion.controller.j
 import { TelemetryEntity } from './entities/telemetry.entity.js';
 import { ITelemetryRepository } from './repositories/telemetry.repository.js';
 import { TelemetryTypeOrmRepository } from './repositories/telemetry.typeorm.repository.js';
-import { TelemetryExportService } from './telemetry-export.service.js';
 
 @Module({
   imports: [TypeOrmModule.forFeature([TelemetryEntity])],
   controllers: [TelemetryIngestionController],
   providers: [
     TelemetryIngestionService,
-    TelemetryExportService,
     {
       provide: ITelemetryRepository,
       useClass: TelemetryTypeOrmRepository,

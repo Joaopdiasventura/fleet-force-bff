@@ -12,9 +12,9 @@ export interface IDatabaseConfig {
 
 const getRequiredEnvironmentVariable = (name: string): string => {
   const value = process.env[name]?.trim();
-  if (!value) {
+
+  if (!value)
     throw new Error(`${name} is required to configure the MySQL connection.`);
-  }
 
   return value;
 };
@@ -23,9 +23,8 @@ const getPort = (): number => {
   const value = getRequiredEnvironmentVariable('MYSQL_PORT');
   const port = Number(value);
 
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  if (!Number.isInteger(port) || port < 1 || port > 65535)
     throw new Error('MYSQL_PORT must be an integer between 1 and 65535.');
-  }
 
   return port;
 };
