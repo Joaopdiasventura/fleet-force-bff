@@ -31,6 +31,46 @@
 $ yarn install
 ```
 
+Copy `.env.example` to `.env` and replace the example secrets. The application
+requires `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USERNAME`, `MYSQL_PASSWORD`, and
+`MYSQL_DATABASE`; `CLIENT_URLS` accepts a semicolon-separated allowlist.
+
+Start MySQL and the application with Docker:
+
+```bash
+$ docker compose up --build
+```
+
+Apply the schema migration after the database is available:
+
+```bash
+$ yarn migration:run
+```
+
+Use `yarn migration:show` to inspect migration status or `yarn migration:revert`
+to reverse the most recently applied migration.
+
+## Telemetry API
+
+`POST /telemetry-ingestions` accepts the existing telemetry payload and responds
+only after MySQL confirms its persistence.
+
+```bash
+curl -X POST http://localhost:3000/telemetry-ingestions \
+  -H 'Content-Type: application/json' \
+  -d '{"vehicle_id":"FLEET_FORCE_01","timestamp_ms":1735689600000,"location":{"source":"NEO_6M","valid":true,"latitude":-23.55052,"longitude":-46.633308,"speed_kmh":42.5,"route_progress_percent":33},"imu":{"acceleration_x_ms2":1,"acceleration_y_ms2":2,"acceleration_z_ms2":3,"rotation_z_rads":0.25},"scenario":"NORMAL","cost_signal":"SEM_INEFICIENCIA","inefficiency":false}'
+```
+
+`GET /telemetry-ingestions/export?vehicle_id=FLEET_FORCE_01&from=1735689600000&to=1735776000000`
+downloads a UTF-8 CSV. `from` and `to` are inclusive Unix milliseconds. The
+export captures the highest matching ID before streaming, then uses cursor-based
+batches of 500. Inserts after that point are excluded; updates or deletions made
+concurrently do not form a transactionally perfect snapshot. A failure after
+headers have been sent can result in a truncated CSV.
+
+Text fields starting with `=`, `+`, `-`, or `@` are prefixed with an apostrophe
+to prevent spreadsheet formula injection.
+
 ## Compile and run the project
 
 ```bash

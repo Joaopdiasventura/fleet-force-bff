@@ -77,6 +77,7 @@ export class CreateTelemetryDto {
 
   @IsNumber()
   @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
   timestamp_ms: number;
 
   @ValidateNested()
