@@ -3,6 +3,7 @@ import { TelemetryEntity } from '../entities/telemetry.entity.js';
 export const TELEMETRY_CSV_COLUMNS = [
   'id',
   'vehicle_id',
+  'session_id',
   'timestamp_ms',
   'location_source',
   'location_valid',
@@ -38,6 +39,7 @@ export const serializeTelemetryCsvRow = (
   const values: Array<string | number | boolean> = [
     telemetry.id,
     escapeCsvText(telemetry.vehicle_id),
+    escapeCsvText(telemetry.session_id),
     telemetry.timestamp_ms,
     escapeCsvText(telemetry.location_source),
     telemetry.location_valid,
